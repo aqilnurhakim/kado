@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Premium</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #07050c;
+    --bg-alt: #120b1a;
+    --text: #f8f1e8;
+    --muted: #c5b39b;
+    --accent: #f9d86b;
+    --accent-soft: #ffd369;
+    --card: rgba(255,255,255,0.08);
+    --border: rgba(255,216,105,0.16);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    background: radial-gradient(circle at 20% 20%, rgba(249,216,107,.1), transparent 22%),
+        radial-gradient(circle at 80% 10%, rgba(255,159,67,.08), transparent 18%),
+        linear-gradient(180deg, #09050d 0%, #120b1a 50%, #120d22 100%);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at 50% 20%, rgba(255,255,255,.04), transparent 18%),
+        radial-gradient(circle at 20% 85%, rgba(255,159,67,.08), transparent 14%);
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.opening {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: linear-gradient(180deg, rgba(2,2,8,.92), rgba(2,2,8,.92)),
+        url('https://images.unsplash.com/photo-1513151233558-d860c5398176?q=80&w=2070&auto=format&fit=crop') center/cover fixed;
+    z-index: 9999;
+}
+
+.opening::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top, rgba(249,216,107,.16), transparent 28%),
+        linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,.72));
+}
+
+.opening-content {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 520px);
+    padding: 38px 34px;
+    border-radius: 32px;
+    background: rgba(12, 9, 18, 0.86);
+    border: 1px solid rgba(255, 216, 105, 0.16);
+    box-shadow: 0 28px 90px rgba(0, 0, 0, 0.32);
+    text-align: center;
+    animation: fadeIn 1.5s ease both;
+}
+
+.small-text {
+    letter-spacing: 0.35em;
+    color: var(--accent);
+    margin-bottom: 18px;
+    text-transform: uppercase;
+    font-size: 0.92rem;
+}
+
+.opening h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(3.4rem, 7vw, 4.8rem);
+    color: var(--accent-soft);
+    line-height: 0.95;
+    margin-bottom: 20px;
+    text-shadow: 0 0 28px rgba(255, 211, 105, 0.45);
+}
+
+.guest-box {
+    margin: 28px 0 0;
+}
+
+.guest-box p {
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    font-size: 0.98rem;
+}
+
+.guest-box h3 {
+    margin-top: 10px;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    color: #fff;
+}
+
+#openBtn {
+    margin-top: 30px;
+    padding: 16px 44px;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ffd369, #ffb24b 62%, #f7dca3);
+    color: #1b1110;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 18px 45px rgba(255, 211, 105, 0.28);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+}
+
+#openBtn:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 24px 55px rgba(255, 211, 105, 0.33);
+    opacity: 0.98;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 120px 24px;
+    background: linear-gradient(180deg, rgba(7, 5, 12, .94), rgba(7, 5, 12, .88)),
+        url('https://images.unsplash.com/photo-1464349153735-7db50ed83c84?q=80&w=2070&auto=format&fit=crop') center/cover fixed;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, .16), rgba(0, 0, 0, .52));
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+}
+
+.hero-sub {
+    letter-spacing: 0.35em;
+    color: var(--accent);
+    margin-bottom: 18px;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.95rem;
+}
+
+.hero h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(3.6rem, 7vw, 6.8rem);
+    color: var(--accent);
+    margin-bottom: 18px;
+    line-height: 0.95;
+    text-shadow: 0 0 40px rgba(255, 214, 105, 0.32);
+}
+
+.date {
+    color: var(--text);
+    font-size: 1.15rem;
+    letter-spacing: 0.02em;
+    max-width: 680px;
+    margin-inline: auto;
+    line-height: 1.85;
+}
+
+.section {
+    position: relative;
+    z-index: 1;
+    padding: 90px 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.section h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(3rem, 6vw, 5rem);
+    margin-bottom: 28px;
+    color: var(--accent);
+}
+
+.section p {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 760px;
+    margin: 0 auto;
+    line-height: 1.9;
+}
+
+.birthday-card {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 42px 36px;
+    border-radius: 32px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(16px);
+}
+
+.birthday-card img {
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid rgba(255, 216, 105, 0.4);
+    margin: 0 auto 30px;
+    display: block;
+}
+
+.birthday-card h3 {
+    font-size: clamp(2rem, 4vw, 2.4rem);
+    margin-bottom: 20px;
+    color: #fff;
+}
+
+.message {
+    line-height: 1.95;
+    font-size: 1.05rem;
+    color: #e8ded0;
+    white-space: pre-wrap;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 24px;
+    margin-top: 20px;
+}
+
+.gallery img {
+    width: 100%;
+    min-height: 260px;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 28px;
+    transition: transform 0.45s ease, filter 0.45s ease;
+    filter: grayscale(0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+}
+
+.gallery img:hover {
+    transform: translateY(-6px) scale(1.02);
+    filter: grayscale(0);
+}
+
+footer {
+    padding: 60px 24px 80px;
+    background: linear-gradient(180deg, rgba(255, 217, 93, .05), transparent 0%), rgba(8, 6, 15, .94);
+    text-align: center;
+}
+
+footer h2 {
+    font-family: 'Great Vibes', cursive;
+    color: var(--accent);
+    font-size: clamp(3rem, 5vw, 3.8rem);
+    margin-bottom: 12px;
+}
+
+footer p {
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.fade-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.fade-up.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.flower,
+.love,
+.balloon {
+    position: fixed;
+    pointer-events: none;
+    z-index: 999;
+}
+
+.flower {
+    top: -30px;
+    animation: flowerFall linear forwards;
+}
+
+.love {
+    bottom: -30px;
+    animation: loveFloat linear forwards;
+}
+
+.balloon {
+    bottom: -50px;
+    animation: balloonFly linear forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 12px #ffd369;
+    }
+    to {
+        text-shadow: 0 0 24px #ffd369, 0 0 46px #ff9f43;
+    }
+}
+
+@keyframes floatText {
+    0% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+@keyframes flowerFall {
+    0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(120vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes loveFloat {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-120vh) scale(2);
+        opacity: 0;
+    }
+}
+
+@keyframes balloonFly {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-130vh) rotate(18deg);
+        opacity: 0;
+    }
+}
+
+@keyframes heartFly {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100px) scale(2);
+        opacity: 0;
+    }
+}
+
+.hero h1 {
+    animation: glow 2s infinite alternate, floatText 4s ease-in-out infinite;
+}
+
+@media (max-width: 768px) {
+    .opening { padding: 20px; }
+    .opening-content { padding: 28px; }
+    .opening h1 { font-size: 3.2rem; }
+    .guest-box h3 { font-size: 1.85rem; }
+    #openBtn { width: 100%; }
+    .hero { padding: 90px 20px; }
+    .section { padding: 70px 20px; }
+    .section h2 { font-size: 3rem; }
+    .birthday-card { padding: 30px; }
+    .birthday-card img { width: 190px; height: 190px; }
+}
+</style>
+
+</head>
+<body>
+
+<!-- MUSIC -->
+
+<audio id="bgMusic" loop>
+<source src="music.mp4" type="audio/mp3">
+</audio>
+
+<!-- OPENING -->
+
+<div class="opening" id="opening">
+
+<div class="opening-content">
+
+<p class="small-text">
+HAPPY BIRTHDAY
+</p>
+
+<h1>
+Selamat Ulang Tahun
+</h1>
+
+<div class="guest-box">
+
+<p>Untuk :</p>
+
+<h3 id="guestName">
+Seseorang Spesial
+</h3>
+
+</div>
+
+<button id="openBtn">
+🎉 Buka Ucapan
+</button>
+
+</div>
+
+</div>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+<p class="hero-sub">
+SPECIAL DAY
+</p>
+
+<h1>
+Happy Birthday
+</h1>
+
+<p class="date">
+✨ Semoga Bahagia Selalu ✨
+</p>
+
+</div>
+
+</section>
+
+<!-- UCAPAN -->
+
+<section class="section fade-up">
+
+<h2>
+Ucapan Terbaik
+</h2>
+
+<div class="birthday-card">
+
+<img src="7.jpg">
+
+<h3>
+Untuk Kamu 🎂
+</h3>
+
+<p class="message">
+
+Selamat ulang tahun 🎉 <br><br>
+
+Semoga panjang umur, sehat selalu,
+rezeki lancar, dan semua impianmu
+bisa tercapai ✨ <br><br>
+
+Terima kasih sudah menjadi orang
+yang hebat dan selalu membawa
+kebahagiaan 💖
+
+</p>
+
+</div>
+
+</section>
+
+<!-- GALLERY -->
+
+<section class="section fade-up">
+
+<h2>
+Memories
+</h2>
+
+<div class="gallery">
+
+<img src="3.jpg">
+
+<img src="5.jpg">
+
+<img src="6.jpg">
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<h2>
+Happy Birthday 🎂
+</h2>
+
+<p style="margin-top:15px;">
+Semoga harimu penuh kebahagiaan ✨
+</p>
+
+</footer>
+
+<!-- SCRIPT -->
+
+<script>
+
+// ===============================
+// NAMA TAMU DARI URL
+// ===============================
+
+const params = new URLSearchParams(window.location.search);
+
+const guest = params.get('to');
+
+const guestName =
+document.getElementById('guestName');
+
+if(guest){
+
+    guestName.innerHTML =
+    `✨ ${decodeURIComponent(guest)} ✨`;
+
+}
+
+// ===============================
+// OPENING
+// ===============================
+
+const openBtn =
+document.getElementById('openBtn');
+
+const opening =
+document.getElementById('opening');
+
+const music =
+document.getElementById('bgMusic');
+
+openBtn.addEventListener('click',()=>{
+
+    opening.style.transition='1.5s';
+
+    opening.style.opacity='0';
+
+    opening.style.visibility='hidden';
+
+    music.play();
+
+});
+
+// ===============================
+// SCROLL
+// ===============================
+
+const fadeElements =
+document.querySelectorAll('.fade-up');
+
+const showScroll = ()=>{
+
+    fadeElements.forEach(el=>{
+
+        const top =
+        el.getBoundingClientRect().top;
+
+        if(top < window.innerHeight - 100){
+
+            el.classList.add('show');
+
+        }
+
+    });
+
+};
+
+window.addEventListener('scroll',showScroll);
+
+showScroll();
+
+// ===============================
+// FLOWER EFFECT 🌸
+// ===============================
+
+function createFlower(){
+
+    const flower =
+    document.createElement('div');
+
+    flower.classList.add('flower');
+
+    const flowers =
+    ['🌸','🌺','🌷','💮'];
+
+    flower.innerHTML =
+    flowers[Math.floor(Math.random()*flowers.length)];
+
+    flower.style.left =
+    Math.random()*100 + 'vw';
+
+    flower.style.animationDuration =
+    (Math.random()*5+5) + 's';
+
+    flower.style.fontSize =
+    (Math.random()*20+20) + 'px';
+
+    document.body.appendChild(flower);
+
+    setTimeout(()=>{
+
+        flower.remove();
+
+    },10000);
+
+}
+
+setInterval(createFlower,700);
+
+// ===============================
+// LOVE EFFECT 💖
+// ===============================
+
+function createLove(){
+
+    const love =
+    document.createElement('div');
+
+    love.classList.add('love');
+
+    const loves =
+    ['💖','💕','💘','❤️'];
+
+    love.innerHTML =
+    loves[Math.floor(Math.random()*loves.length)];
+
+    love.style.left =
+    Math.random()*100 + 'vw';
+
+    love.style.animationDuration =
+    (Math.random()*4+4) + 's';
+
+    love.style.fontSize =
+    (Math.random()*15+20) + 'px';
+
+    document.body.appendChild(love);
+
+    setTimeout(()=>{
+
+        love.remove();
+
+    },8000);
+
+}
+
+setInterval(createLove,900);
+
+// ===============================
+// BALLOON EFFECT 🎈
+// ===============================
+
+function createBalloon(){
+
+    const balloon =
+    document.createElement('div');
+
+    balloon.classList.add('balloon');
+
+    const balloons =
+    ['🎈','🎉','🎊'];
+
+    balloon.innerHTML =
+    balloons[Math.floor(Math.random()*balloons.length)];
+
+    balloon.style.left =
+    Math.random()*100 + 'vw';
+
+    balloon.style.animationDuration =
+    (Math.random()*5+5) + 's';
+
+    balloon.style.fontSize =
+    (Math.random()*20+25) + 'px';
+
+    document.body.appendChild(balloon);
+
+    setTimeout(()=>{
+
+        balloon.remove();
+
+    },10000);
+
+}
+
+setInterval(createBalloon,1200);
+
+// ===============================
+// CLICK HEART EFFECT ❤️
+// ===============================
+
+document.addEventListener('click',(e)=>{
+
+    const heart =
+    document.createElement('div');
+
+    heart.innerHTML='💖';
+
+    heart.style.position='fixed';
+
+    heart.style.left=
+    e.clientX + 'px';
+
+    heart.style.top=
+    e.clientY + 'px';
+
+    heart.style.fontSize='24px';
+
+    heart.style.pointerEvents='none';
+
+    heart.style.animation=
+    'heartFly 1.5s ease forwards';
+
+    heart.style.zIndex='9999';
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+
+        heart.remove();
+
+    },1500);
+
+});
+
+// ===============================
+// TYPING EFFECT
+// ===============================
+
+
+const title =
+document.querySelector('.hero h1');
+
+const text =
+title.innerText;
+
+title.innerText='';
+
+let i=0;
+
+function typing(){
+
+    if(i < text.length){
+
+        title.innerHTML +=
+        text.charAt(i);
+
+        i++;
+
+        setTimeout(typing,100);
+
+    }
+
+}
+
+typing();
+
+</script>
+
+</body>
+</html>
